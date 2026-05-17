@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste Tema</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Teste do Tema Escuro</h1>
+        <p>Este é um teste para verificar se o tema escuro está funcionando.</p>
+
+        <div class="header-controls">
+            <button type="button" id="theme-toggle" class="theme-control" title="Alternar tema">
+                <span class="theme-icon">🌙</span>
+                <span class="theme-text">Tema</span>
+            </button>
+            <button type="button" id="contrast-toggle" class="theme-control" title="Alternar alto contraste">
+                <span class="theme-icon">⚡</span>
+                <span class="theme-text">Contraste</span>
+            </button>
+        </div>
+
+        <div class="card">
+            <h3>Card de Teste</h3>
+            <p>Este card deve mudar de cor quando o tema escuro for ativado.</p>
+        </div>
+    </div>
+
+    <script>
+        // Função para alternar tema escuro/claro
+        function toggleTheme() {
+            const body = document.body;
+            const themeIcon = document.querySelector('#theme-toggle .theme-icon');
+            const themeText = document.querySelector('#theme-toggle .theme-text');
+
+            if (body.classList.contains('dark-theme')) {
+                body.classList.remove('dark-theme');
+                themeIcon.textContent = '🌙';
+                themeText.textContent = 'Tema';
+                localStorage.setItem('theme', 'light');
+            } else {
+                body.classList.add('dark-theme');
+                themeIcon.textContent = '☀️';
+                themeText.textContent = 'Claro';
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        // Função para alternar alto contraste
+        function toggleContrast() {
+            const body = document.body;
+            const contrastIcon = document.querySelector('#contrast-toggle .theme-icon');
+            const contrastText = document.querySelector('#contrast-toggle .theme-text');
+
+            if (body.classList.contains('high-contrast')) {
+                body.classList.remove('high-contrast');
+                contrastIcon.textContent = '⚡';
+                contrastText.textContent = 'Contraste';
+                localStorage.setItem('contrast', 'normal');
+            } else {
+                body.classList.add('high-contrast');
+                contrastIcon.textContent = '⚪';
+                contrastText.textContent = 'Normal';
+                localStorage.setItem('contrast', 'high');
+            }
+        }
+
+        // Carregar preferências salvas
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedTheme = localStorage.getItem('theme');
+            const savedContrast = localStorage.getItem('contrast');
+
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-theme');
+                document.querySelector('#theme-toggle .theme-icon').textContent = '☀️';
+                document.querySelector('#theme-toggle .theme-text').textContent = 'Claro';
+            }
+
+            if (savedContrast === 'high') {
+                document.body.classList.add('high-contrast');
+                document.querySelector('#contrast-toggle .theme-icon').textContent = '⚪';
+                document.querySelector('#contrast-toggle .theme-text').textContent = 'Normal';
+            }
+
+            // Adicionar event listeners
+            document.getElementById('theme-toggle').addEventListener('click', toggleTheme);
+            document.getElementById('contrast-toggle').addEventListener('click', toggleContrast);
+        });
+    </script>
+</body>
+</html>

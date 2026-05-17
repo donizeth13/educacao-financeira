@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Educação Financeira</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container dashboard">
+        <header class="dashboard-header">
+            <div class="dashboard-title">
+                <span class="subtitle">Olá, Usuário</span>
+                <h1>Bem-vindo ao seu painel</h1>
+            </div>
+            <div class="header-controls">
+                <span class="status-badge">Conectado</span>
+                <div class="theme-controls">
+                    <button id="theme-toggle" class="theme-btn" title="Alternar tema claro/escuro">
+                        <span class="theme-icon">🌙</span>
+                        <span class="theme-text">Tema</span>
+                    </button>
+                    <button id="contrast-toggle" class="theme-btn" title="Alto contraste">
+                        <span class="theme-icon">⚡</span>
+                        <span class="theme-text">Contraste</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="hero">
+            <div class="hero-text">
+                <p class="intro">Use as opções abaixo para controlar suas metas financeiras e fazer cálculos rápidos.</p>
+                <p class="hero-note">Acesse seus objetivos e veja o caminho para uma vida financeira mais organizada.</p>
+            </div>
+        </div>
+
+        <div class="cards">
+            <a class="card" href="metas.php">
+                <div class="card-icon">🎯</div>
+                <h3>Minhas Metas</h3>
+                <p>Gerencie suas metas financeiras</p>
+            </a>
+            <a class="card" href="calculadora.php">
+                <div class="card-icon">🧮</div>
+                <h3>Calculadora</h3>
+                <p>Calcule seu saldo mensal</p>
+            </a>
+            <a class="card" href="metas_salvas.php">
+                <div class="card-icon">📊</div>
+                <h3>Metas Salvas</h3>
+                <p>Veja suas metas registradas</p>
+            </a>
+            <a class="card logout-card" href="logout.php">
+                <div class="card-icon">🚪</div>
+                <h3>Sair</h3>
+                <p>Encerrar sessão</p>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Função para alternar tema escuro/claro
+        function toggleTheme() {
+            const body = document.body;
+            const themeIcon = document.querySelector('#theme-toggle .theme-icon');
+            const themeText = document.querySelector('#theme-toggle .theme-text');
+
+            console.log('Toggle theme clicked');
+            console.log('Body classes before:', body.className);
+
+            if (body.classList.contains('dark-theme')) {
+                body.classList.remove('dark-theme');
+                if (themeIcon) themeIcon.textContent = '🌙';
+                if (themeText) themeText.textContent = 'Tema';
+                localStorage.setItem('theme', 'light');
+                console.log('Switched to light theme');
+            } else {
+                body.classList.add('dark-theme');
+                if (themeIcon) themeIcon.textContent = '☀️';
+                if (themeText) themeText.textContent = 'Claro';
+                localStorage.setItem('theme', 'dark');
+                console.log('Switched to dark theme');
+            }
+
+            console.log('Body classes after:', body.className);
+        }
+
+        // Função para alternar alto contraste
+        function toggleContrast() {
+            const body = document.body;
+            const contrastIcon = document.querySelector('#contrast-toggle .theme-icon');
+            const contrastText = document.querySelector('#contrast-toggle .theme-text');
+
+            if (body.classList.contains('high-contrast')) {
+                body.classList.remove('high-contrast');
+                if (contrastIcon) contrastIcon.textContent = '⚡';
+                if (contrastText) contrastText.textContent = 'Contraste';
+                localStorage.setItem('contrast', 'normal');
+            } else {
+                body.classList.add('high-contrast');
+                if (contrastIcon) contrastIcon.textContent = '⚪';
+                if (contrastText) contrastText.textContent = 'Normal';
+                localStorage.setItem('contrast', 'high');
+            }
+        }
+
+        // Carregar preferências salvas
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM loaded, setting up theme controls');
+
+            const savedTheme = localStorage.getItem('theme');
+            const savedContrast = localStorage.getItem('contrast');
+
+            console.log('Saved theme:', savedTheme);
+            console.log('Saved contrast:', savedContrast);
+
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-theme');
+                const themeIcon = document.querySelector('#theme-toggle .theme-icon');
+                const themeText = document.querySelector('#theme-toggle .theme-text');
+                if (themeIcon) themeIcon.textContent = '☀️';
+                if (themeText) themeText.textContent = 'Claro';
+                console.log('Applied dark theme from localStorage');
+            }
+
+            if (savedContrast === 'high') {
+                document.body.classList.add('high-contrast');
+                const contrastIcon = document.querySelector('#contrast-toggle .theme-icon');
+                const contrastText = document.querySelector('#contrast-toggle .theme-text');
+                if (contrastIcon) contrastIcon.textContent = '⚪';
+                if (contrastText) contrastText.textContent = 'Normal';
+            }
+
+            // Adicionar event listeners
+            const themeBtn = document.getElementById('theme-toggle');
+            const contrastBtn = document.getElementById('contrast-toggle');
+
+            console.log('Theme button found:', themeBtn);
+            console.log('Contrast button found:', contrastBtn);
+
+            if (themeBtn) {
+                themeBtn.addEventListener('click', toggleTheme);
+                console.log('Theme button event listener added');
+            } else {
+                console.error('Theme button not found!');
+            }
+
+            if (contrastBtn) {
+                contrastBtn.addEventListener('click', toggleContrast);
+                console.log('Contrast button event listener added');
+            } else {
+                console.error('Contrast button not found!');
+            }
+        });
+    </script>
+</body>
+</html>
