@@ -102,4 +102,4 @@ O sistema inclui um tema escuro completo com:
 Para dúvidas ou problemas, verifique:
 1. Se o PHP está instalado: `php --version`
 2. Se o MySQL está rodando: `brew services list`
-3. Se as portas estão livres: `lsof -i :8000`
+3. Se as portas estão livres: `lsof -i :8000`# educacao-financeira
